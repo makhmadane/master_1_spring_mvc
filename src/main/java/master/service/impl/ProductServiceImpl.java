@@ -2,7 +2,6 @@ package master.service.impl;
 
 
 import master.entity.Product;
-import master.repository.impl.ProductRepositoryImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import master.repository.ProductRepository;
@@ -16,7 +15,6 @@ public class ProductServiceImpl implements ProductService {
     @Autowired
     private ProductRepository repository ;
 
-
     @Override
     public void save(Product product) {
         repository.save(product);
@@ -24,16 +22,16 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<Product> findAll() {
-        return repository.findAll();
+        return repository.findByLibelleContaining("95");
     }
 
     @Override
     public Product findById(Long id) {
-        return repository.findById(id);
+        return repository.findById(id).get();
     }
 
     @Override
     public void delete(Long id) {
-        repository.delete(id);
+        repository.deleteById(id);
     }
 }

@@ -1,6 +1,7 @@
 package config;
 
 import org.springframework.context.annotation.*;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.orm.jpa.*;
 import org.springframework.orm.jpa.vendor.*;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -11,24 +12,19 @@ import javax.sql.DataSource;
 import org.apache.commons.dbcp2.BasicDataSource;
 
 @Configuration
+@EnableJpaRepositories("master.repository")
 @EnableTransactionManagement
 public class AppConfig {
 
     @Bean
     public DataSource dataSource() {
-
         BasicDataSource ds = new BasicDataSource();
-
-        // PostgreSQL Driver
         ds.setDriverClassName("org.postgresql.Driver");
-
-        // URL PostgreSQL
-        ds.setUrl("jdbc:postgresql://localhost:5432/master_1_pring_mvc");
-
+        ds.setUrl("jdbc:postgresql://localhost:5432/diti4_pring_mvc");
         ds.setUsername("postgres");
         ds.setPassword("passer"); // adapte selon ton installation
 
-        System.out.println("pool");
+        System.out.println("DATASOURCE");
 
         return ds;
     }
@@ -40,10 +36,7 @@ public class AppConfig {
                 new LocalContainerEntityManagerFactoryBean();
 
         em.setDataSource(dataSource());
-
-        // package des entités
         em.setPackagesToScan("master.entity");
-
         HibernateJpaVendorAdapter vendorAdapter =
                 new HibernateJpaVendorAdapter();
 
@@ -56,11 +49,12 @@ public class AppConfig {
         props.put("hibernate.show_sql", "true");
 
         em.setJpaProperties(props);
-        System.out.println("entitimanager");
+        System.out.println("Entity manager ");
         return em;
     }
 
-    @Bean public PlatformTransactionManager transactionManager( EntityManagerFactory emf) {
+    @Bean
+    public PlatformTransactionManager transactionManager( EntityManagerFactory emf) {
         JpaTransactionManager txManager = new JpaTransactionManager();
          txManager.setEntityManagerFactory(emf);
         return txManager;
