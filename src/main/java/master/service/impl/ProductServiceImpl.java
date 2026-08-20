@@ -16,13 +16,14 @@ public class ProductServiceImpl implements ProductService {
     private ProductRepository repository ;
 
     @Override
-    public void save(Product product) {
-        repository.save(product);
+    public Product save(Product product) {
+
+        return repository.save(product);
     }
 
     @Override
     public List<Product> findAll() {
-        return repository.findByLibelleContaining("95");
+        return repository.findAll();
     }
 
     @Override
